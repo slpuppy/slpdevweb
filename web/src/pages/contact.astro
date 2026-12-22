@@ -1,0 +1,86 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import ContactForm from "@/components/ContactForm.astro";
+import { content } from "@/lib/content";
+
+const settings = await content.getSettings();
+---
+
+<BaseLayout title="contact/me" section="contact">
+  <PageHeader title="contact/me" as="p" />
+
+  <div class="contact">
+    <section class="about reveal">
+      <div class="heading">
+        <h1>{settings.name}</h1>
+        <p class="role">{settings.role}</p>
+      </div>
+      {settings.bio.map((paragraph) => <p class="bio">{paragraph}</p>)}
+      <a class="email" href={`mailto:${settings.email}`}>{settings.email}</a>
+    </section>
+
+    <section class="form reveal" style="--reveal-delay: 100ms" aria-label="Send a message">
+      <ContactForm />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-5);
+    align-items: start;
+  }
+
+  .about {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  h1 {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-medium);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .role {
+    color: var(--color-muted);
+  }
+
+  .bio {
+    font-weight: 300;
+  }
+
+  .email {
+    align-self: flex-start;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .email:hover {
+    opacity: 0.6;
+  }
+
+  .form {
+    grid-column: 8 / span 5;
+  }
+
+  @media (max-width: 60rem) {
+    .about,
+    .form {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import type { GalleryLayout, Media } from "@/lib/content";
+
+interface Props {
+  media: Media[];
+  layout: GalleryLayout;
+}
+
+const { media, layout } = Astro.props;
+const sizes = layout === "phones" ? "(max-width: 40rem) 50vw, 300px" : "(max-width: 80rem) 100vw, 1000px";
+---
+
+{
+  media.length > 0 && (
+    <div class:list={["gallery", layout]}>
+      {media.map((item, index) => (
+        <figure class="item reveal" style={`--reveal-delay: ${Math.min(index, 4) * 60}ms`}>
+          {item.type === "image" ? (
+            <img
+              src={item.src}
+              srcset={item.srcset}
+              sizes={sizes}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              loading={index < 2 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ) : (
+            <video src={item.src} poster={item.poster} controls playsinline preload="metadata" aria-label={item.alt} />
+          )}
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  /* Equal columns of portrait screenshots on matching tiles. */
+  .phones {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+
+  .phones .item {
+    background: var(--color-surface);
+    border-radius: var(--radius-tile);
+    padding: var(--space-6) var(--space-5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .phones img,
+  .phones video {
+    width: 100%;
+    height: auto;
+  }
+
+  /* One item per row, full width. */
+  .full {
+    grid-template-columns: 1fr;
+  }
+
+  .full img,
+  .full video {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-tile);
+  }
+
+  @media (max-width: 40rem) {
+    .phones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .phones .item {
+      padding: var(--space-4);
+    }
+  }
+</style>

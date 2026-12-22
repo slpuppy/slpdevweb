@@ -1,0 +1,88 @@
+---
+import "@fontsource/geist-mono/400.css";
+import "@fontsource/geist-mono/500.css";
+import "@/styles/global.css";
+
+import Sidebar from "@/components/Sidebar.astro";
+import { content } from "@/lib/content";
+import type { Section } from "@/lib/navigation";
+
+interface Props {
+  /** Page title; the site name is appended. Omit on the home page. */
+  title?: string;
+  description?: string;
+  /** Highlights the matching nav item. */
+  section?: Section;
+  /** Absolute or root-relative URL of the link-preview image. */
+  image?: string;
+}
+
+const settings = await content.getSettings();
+const { title, section, image = "/logo.png" } = Astro.props;
+const description = Astro.props.description ?? settings.description;
+const fullTitle = title ? `${title} — ${settings.name}` : `${settings.name} — ${settings.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Apply the saved theme before first paint, so there's no light/dark flash. -->
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <Sidebar section={section} name={settings.name} />
+      <main class="content">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  .shell {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: var(--space-9) var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-8) var(--space-10);
+  }
+
+  .content {
+    flex: 999 1 35rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  @media (max-width: 40rem) {
+    .shell {
+      padding: var(--space-6) var(--space-5);
+    }
+  }
+</style>

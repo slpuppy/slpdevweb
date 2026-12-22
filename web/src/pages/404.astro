@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+---
+
+<BaseLayout title="Not found">
+  <PageHeader title="404" />
+  <p class="message">This page doesn't exist. <a href="/">Back to code/apps →</a></p>
+</BaseLayout>
+
+<style>
+  .message {
+    color: var(--color-muted);
+  }
+
+  a {
+    color: var(--color-text);
+    border-bottom: 1px solid currentColor;
+  }
+</style>

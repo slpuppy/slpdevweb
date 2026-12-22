@@ -1,0 +1,383 @@
+{
+  "settings": {
+    "name": "Gabriel Puppi",
+    "role": "iOS Engineer & UX/UI Designer",
+    "bio": "I build native iOS apps with Swift, SwiftUI and UIKit — currently at Havas Canada, before that at Jamble, InEvent and the Apple Developer Academy. I came to code from design, so I care about how an app works and how it feels.",
+    "email": "gapuppi@gmail.com",
+    "description": "Gabriel Puppi — iOS engineer and UX/UI designer. Native apps, built with Swift."
+  },
+  "projects": [
+    {
+      "slug": "antigram",
+      "title": "antigram",
+      "kind": "app",
+      "order": 10,
+      "cover": "images/app-icons/antigram.png",
+      "description": "Antigram is an indie short-story-puzzle game about how the heavy use of social media apps affects you. It was built to mimic the interface and interactions of the well-known app Instagram, but things on Antigram don't work out the way you expect a social media to be.\n\nAntigram is available on the App Store for free, and you can download the sample project of the game on GitHub.",
+      "links": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/br/app/antigram/id1578315140"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/slpuppy/antigram"
+        }
+      ],
+      "tags": [
+        "ux",
+        "uidesign",
+        "storytelling",
+        "swift",
+        "uiKit",
+        "viewcode"
+      ],
+      "galleryLayout": "phones",
+      "media": [
+        "images/slpdev-images/antigram/01.png",
+        "images/slpdev-images/antigram/02.png",
+        "images/slpdev-images/antigram/03.png",
+        "images/slpdev-images/antigram/04.png"
+      ]
+    },
+    {
+      "slug": "growin-app",
+      "title": "Growin App",
+      "kind": "app",
+      "order": 20,
+      "cover": "images/app-icons/growin.png",
+      "description": "Growin App is a hybrid app developed in Flutter at Favo Tecnologia. It was developed to work in pair with a product called Growin Sensors, a thermohygrometer that works connected to the internet, sending data through IoT to a database where the app fetches and shows the live data captured by the sensors.",
+      "links": [],
+      "tags": [
+        "ux",
+        "uidesign",
+        "swift",
+        "flutter",
+        "firebase"
+      ],
+      "galleryLayout": "phones",
+      "media": [
+        "images/slpdev-images/growin-app/01.png",
+        "images/slpdev-images/growin-app/02.png",
+        "images/slpdev-images/growin-app/03.png",
+        "images/slpdev-images/growin-app/04.png"
+      ]
+    },
+    {
+      "slug": "foca",
+      "title": "foca!",
+      "kind": "app",
+      "order": 30,
+      "cover": "images/app-icons/foca.png",
+      "description": "foca! is one of the apps designed and developed during my time at the Apple Developer Academy. The core feature is a simple pomodoro timer, but with a plot twist: it works in sync with Apple Music. The app connects with the Apple Music API and fetches the user's favorite and recommended songs, then organizes them in sync with the focus and relax sessions of the timer, so you can keep your daily tasks within your favorite music.\n\nIt was developed using the iOS 15 MusicKit APIs during the beta.",
+      "links": [],
+      "tags": [
+        "ux",
+        "musicKit",
+        "swiftUI",
+        "animations"
+      ],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/foca/01.png",
+        "images/slpdev-images/foca/02.png"
+      ]
+    },
+    {
+      "slug": "strangequizz",
+      "title": "Strangequizz",
+      "kind": "app",
+      "order": 40,
+      "cover": "images/app-icons/strangequizz.png",
+      "description": "Strangequizz is a short indie quiz game for iOS with a minimalist UI and smooth animations, for you to spend time thinking about whatever you need to think.\n\nYou can take a look at the sample project on my GitHub.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/slpuppy/somequizz"
+        }
+      ],
+      "tags": [
+        "ux",
+        "uidesign",
+        "storytelling",
+        "swift",
+        "uiKit",
+        "viewcode"
+      ],
+      "galleryLayout": "phones",
+      "media": [
+        "images/slpdev-images/strangequizz/01.png",
+        "images/slpdev-images/strangequizz/02.png",
+        "images/slpdev-images/strangequizz/03.png",
+        "images/slpdev-images/strangequizz/04.png",
+        "images/slpdev-images/strangequizz/05.png"
+      ]
+    },
+    {
+      "slug": "jamble",
+      "title": "Jamble",
+      "kind": "app",
+      "order": 50,
+      "cover": "images/app-icons/jamble.png",
+      "description": "Jamble App: Create Live Show feature development.\n\nDevelopment of the livestream creation flow. The implementation was made using UIKit, MVVM architecture and the Combine framework. It has an image search integrated with the Unsplash library, and writes information into Firebase Storage.",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "phones",
+      "media": [
+        "videos/slpdev-videos/jamble.mp4"
+      ]
+    },
+    {
+      "slug": "the-green-giant",
+      "title": "GGiant",
+      "kind": "app",
+      "order": 60,
+      "cover": "images/app-icons/ggiant.png",
+      "description": "The Green Giant, aka GGiant, is a relaxing and engaging iOS hyper-casual game where you have to grow and balance the tallest tree possible!\n\nIn this project, a friend and I developed a unique mechanic using SpriteKit's physics, where you put branches of different weights on the side of the tree matching the side of the screen you touch, and they affect the tree's balance and the game's speed.\n\nDownload GGiant for free on the App Store, and check out the sample code for the project on GitHub.",
+      "links": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/br/app/ggiant/id1607833679"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gkum4/the-seed-game"
+        }
+      ],
+      "tags": [
+        "ux",
+        "uidesign",
+        "illustration",
+        "swift",
+        "uiKit",
+        "viewcode",
+        "spriteKit",
+        "gameDesign"
+      ],
+      "galleryLayout": "phones",
+      "media": [
+        "images/slpdev-images/the-green-giant/01.png",
+        "images/slpdev-images/the-green-giant/02.png",
+        "images/slpdev-images/the-green-giant/03.png",
+        "images/slpdev-images/the-green-giant/04.png",
+        "images/slpdev-images/the-green-giant/05.png",
+        "images/slpdev-images/the-green-giant/06.png"
+      ]
+    },
+    {
+      "slug": "wizards-vs-robots",
+      "title": "Wizards vs Robots",
+      "kind": "app",
+      "order": 70,
+      "cover": "images/app-icons/wizards.png",
+      "description": "Wizards vs Robots is an innovative game developed in a group project at the Apple Developer Academy. The game uses NFC technology and is integrated with a server, for players to play a mix of catch-and-run and detective (card game) in groups. It's just like playing Among Us, but in real life.\n\nYou can read my Medium post about the beta release.",
+      "links": [
+        {
+          "label": "Medium",
+          "url": "https://medium.com/apple-developer-academy-pucpr/wizards-vs-robots-is-going-beta-f93e3acc4b5f"
+        }
+      ],
+      "tags": [
+        "swift",
+        "uiKit",
+        "viewCode",
+        "spriteKit",
+        "webSocket",
+        "NFC",
+        "gameDesign",
+        "storytelling"
+      ],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/wizards-vs-robots/01.png",
+        "images/slpdev-images/wizards-vs-robots/02.png",
+        "images/slpdev-images/wizards-vs-robots/03.png"
+      ]
+    },
+    {
+      "slug": "bimo",
+      "title": "Bimo",
+      "kind": "app",
+      "order": 80,
+      "cover": "images/app-icons/bimo.png",
+      "description": "Bimo is a journaling app focused on learning more about feelings and what they mean to you. The app lets you write quick daily check-ins and tag them with emotions; these emotions are then placed into your emotion collection, and you can write about them. The more you check in, the more emotions will be unlocked, and the more you'll have in your history to track your emotional journey.",
+      "links": [],
+      "tags": [
+        "ux",
+        "uidesign",
+        "swift",
+        "swiftUi",
+        "dataPersistance"
+      ],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/bimo/01.png",
+        "images/slpdev-images/bimo/02.png",
+        "images/slpdev-images/bimo/03.png"
+      ]
+    },
+    {
+      "slug": "natour",
+      "title": "Natour",
+      "kind": "app",
+      "order": 90,
+      "cover": "images/app-icons/natour.png",
+      "description": "Natour is a photo journaling app focused on capturing the changes in nature. Its main feature is taking a photo of something or someplace where nature captures your attention. The app then lets you create an alert to remind you to take another photo of the same thing whenever you want, and puts an overlay of the last photo in front of the camera screen. You can do this as many times as you want; after some time, you're able to convert your collections into GIFs or videos and see how nature changes over time.\n\nYou can check the project on GitHub.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/schueda/natureza"
+        }
+      ],
+      "tags": [
+        "ux",
+        "avFoundation",
+        "cameraKit",
+        "swift",
+        "uiKit",
+        "viewcode"
+      ],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/natour/01.png",
+        "images/slpdev-images/natour/02.png"
+      ]
+    },
+    {
+      "slug": "social-media",
+      "title": "coletivo 4x4",
+      "kind": "design",
+      "order": 10,
+      "cover": "images/slpdev-images/00-design-visuals-grid/01.png",
+      "description": "",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "videos/slpdev-videos/social-media.mp4"
+      ]
+    },
+    {
+      "slug": "growin-drip-1",
+      "title": "Growin DRIP",
+      "kind": "design",
+      "order": 20,
+      "cover": "images/slpdev-images/00-design-visuals-grid/02.png",
+      "description": "Growin DRIP is a smart IoT-powered hub that helps growers monitor environmental conditions and automate irrigation through a mobile application. Users can track variables such as temperature and humidity in real time while remotely managing plant care.\n\nI led the end-to-end creation of the product, including brand development, hardware and software experience strategy, and the design and development of the mobile application at Favo Tecnologia.",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/growin-drip-1/01.png",
+        "images/slpdev-images/growin-drip-1/02.png",
+        "images/slpdev-images/growin-drip-1/03.png",
+        "images/slpdev-images/growin-drip-1/04.png",
+        "images/slpdev-images/growin-drip-1/05.png"
+      ]
+    },
+    {
+      "slug": "lofi-cpcbna",
+      "title": "lofi cpcbna",
+      "kind": "design",
+      "order": 30,
+      "cover": "images/slpdev-images/00-design-visuals-grid/03.gif",
+      "description": "",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/lofi-cpcbna/01.png"
+      ]
+    },
+    {
+      "slug": "favo-app",
+      "title": "favo app",
+      "kind": "design",
+      "order": 40,
+      "cover": "images/slpdev-images/00-design-visuals-grid/04.png",
+      "description": "",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/favo-app/01.png"
+      ]
+    },
+    {
+      "slug": "eyespace",
+      "title": "exit clothing",
+      "kind": "design",
+      "order": 50,
+      "cover": "images/slpdev-images/00-design-visuals-grid/05.png",
+      "description": "",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/eyespace/01.png"
+      ]
+    },
+    {
+      "slug": "favo-pitch-clip",
+      "title": "Favo Modular Garden",
+      "kind": "design",
+      "order": 60,
+      "cover": "images/slpdev-images/00-design-visuals-grid/06.png",
+      "description": "Pitch video for Favo Tecnologia's product presentation: an IoT modular garden for apartments and residences.",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "videos/slpdev-videos/favo-pitch-clip.mp4"
+      ]
+    },
+    {
+      "slug": "yellow-dj-academy",
+      "title": "Yellow Dj Academy",
+      "kind": "design",
+      "order": 70,
+      "cover": "images/slpdev-images/00-design-visuals-grid/07.png",
+      "description": "",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/yellow-dj-academy/01.png",
+        "videos/slpdev-videos/yellow-dj-academy.mp4"
+      ]
+    },
+    {
+      "slug": "rotatoys",
+      "title": "Rotatoys",
+      "kind": "design",
+      "order": 80,
+      "cover": "images/slpdev-images/00-design-visuals-grid/08.png",
+      "description": "",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "images/slpdev-images/rotatoys/01.png",
+        "images/slpdev-images/rotatoys/02.png",
+        "images/slpdev-images/rotatoys/03.png",
+        "images/slpdev-images/rotatoys/04.png",
+        "images/slpdev-images/rotatoys/05.png",
+        "images/slpdev-images/rotatoys/06.png"
+      ]
+    },
+    {
+      "slug": "madeiramadeira",
+      "title": "madeiramadeira",
+      "kind": "design",
+      "order": 90,
+      "cover": "images/slpdev-images/00-design-visuals-grid/09.gif",
+      "description": "Development of a promotional animation campaign for MadeiraMadeira, designed to communicate key offers and strengthen brand engagement across digital channels. The project involved concept development, storyboarding, motion design and animation production, translating campaign goals into a dynamic and visually compelling experience aligned with the brand's identity.",
+      "links": [],
+      "tags": [],
+      "galleryLayout": "full",
+      "media": [
+        "videos/slpdev-videos/madeiramadeira.mp4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+---
+import type { ProjectSummary } from "@/lib/content";
+
+interface Props {
+  project: ProjectSummary;
+}
+
+const { project } = Astro.props;
+---
+
+<a href={`/${project.slug}`} class="next">
+  <span class="label">next</span>
+  <span class="target">
+    {project.cover && <img src={project.cover.src} alt="" width="40" height="40" loading="lazy" />}
+    {project.title}
+    <span class="arrow" aria-hidden="true">→</span>
+  </span>
+</a>
+
+<style>
+  .next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .label {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .target {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: 1.25rem;
+  }
+
+  img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: cover;
+    border-radius: 0.6rem;
+  }
+
+  .arrow {
+    display: inline-block;
+    transition: transform 350ms var(--ease-out);
+  }
+
+  .next:hover .arrow {
+    transform: translateX(6px);
+  }
+</style>

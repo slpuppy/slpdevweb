@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import ProjectGrid from "@/components/ProjectGrid.astro";
+import { content } from "@/lib/content";
+
+const apps = await content.getProjects("app");
+---
+
+<BaseLayout section="apps">
+  <PageHeader title="code/apps">{String(apps.length).padStart(2, "0")}</PageHeader>
+  <ProjectGrid projects={apps} label="Apps" />
+</BaseLayout>

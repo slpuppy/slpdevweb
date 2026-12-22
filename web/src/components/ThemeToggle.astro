@@ -1,0 +1,71 @@
+---
+// Switches between light and dark. The first visit follows the system setting;
+// a choice made here is remembered in localStorage (read in BaseLayout's <head>).
+---
+
+<button type="button" class="theme-toggle" aria-label="Switch color theme">
+  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+    <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path>
+  </svg>
+  <span class="label">theme</span>
+</button>
+
+<script>
+  type Theme = "light" | "dark";
+
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function currentTheme(): Theme {
+    const chosen = root.dataset.theme;
+    if (chosen === "light" || chosen === "dark") return chosen;
+    return systemDark.matches ? "dark" : "light";
+  }
+
+  function render(button: HTMLButtonElement) {
+    const label = button.querySelector(".label");
+    if (label) label.textContent = currentTheme();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach((button) => {
+    render(button);
+    systemDark.addEventListener("change", () => render(button));
+
+    button.addEventListener("click", () => {
+      const next: Theme = currentTheme() === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Private browsing can block storage; the theme still changes for this page.
+      }
+      render(button);
+    });
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    align-self: flex-start;
+    min-height: 2.25rem;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) ease,
+      color var(--duration-fast) ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+</style>

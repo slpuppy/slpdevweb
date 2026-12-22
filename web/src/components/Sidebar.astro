@@ -1,0 +1,51 @@
+---
+import Nav from "./Nav.astro";
+import type { Section } from "@/lib/navigation";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  section?: Section;
+  name: string;
+}
+
+const { section, name } = Astro.props;
+---
+
+<aside>
+  <a href="/" class="logo" aria-label={`${name} — home`}>
+    <img src="/logo.png" alt="" width="56" height="56" />
+  </a>
+  <Nav section={section} />
+  <ThemeToggle />
+</aside>
+
+<style>
+  aside {
+    flex: 0 0 var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+
+  .logo img {
+    width: 3.5rem;
+    height: 3.5rem;
+    filter: var(--logo-filter);
+  }
+
+  /* Phones: logo, nav and toggle sit in one row above the content. */
+  @media (max-width: 40rem) {
+    aside {
+      flex-basis: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    .logo img {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { ProjectSummary } from "@/lib/content";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  projects: ProjectSummary[];
+  label: string;
+}
+
+const { projects, label } = Astro.props;
+---
+
+<ul class="grid" aria-label={label}>
+  {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: var(--space-7) var(--space-5);
+  }
+
+  @media (max-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-4);
+    }
+  }
+</style>

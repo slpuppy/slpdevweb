@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+.cloudflare/
+.sanity/
+.wrangler/
+worker-configuration.d.ts
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.secrets
+
+# Source media: imported into Sanity, not committed
+/images/
+/videos/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
