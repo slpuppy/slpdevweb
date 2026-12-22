@@ -16,8 +16,8 @@ export default defineConfig({
     assets: {
       notFoundHandling: "404-page",
     },
-    // Uncomment once the domain is on your Cloudflare account (see docs/LAUNCH.md, step 6).
-    // domains: ["slpdev.com", "www.slpdev.com"],
+    // Custom domains. The domain's DNS must be on this Cloudflare account.
+    domains: ["slpdev.com", "www.slpdev.com"],
     observability: {
       enabled: true,
     },
