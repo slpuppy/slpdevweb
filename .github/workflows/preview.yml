@@ -52,4 +52,11 @@ jobs:
         run: echo "value=$(echo '${{ github.ref_name }}' | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40)" >> "$GITHUB_OUTPUT"
 
       - name: Deploy preview
-        run: npx cf previews deploy --preview-name "${{ steps.name.outputs.value }}"
+        run: |
+          npx cf previews deploy --preview-name "${{ steps.name.outputs.value }}" | tee preview-output.txt
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' preview-output.txt | head -1)
+          if [ -n "$url" ]; then
+            echo "### Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No preview URL returned. Preview URLs may be turned off for this Worker." >> "$GITHUB_STEP_SUMMARY"
+          fi
