@@ -1,0 +1,62 @@
+# Deploys every branch except main to its own Cloudflare preview URL,
+# so changes can be checked online before they reach slpdev.com.
+#
+# Production deploys are in deploy.yml (main only).
+# Uses the same secrets and variables as deploy.yml.
+
+name: Preview
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["web/**", ".github/workflows/**"]
+  workflow_dispatch:
+
+# A newer push to the same branch replaces a preview still being built.
+concurrency:
+  group: preview-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+      SANITY_DATASET: ${{ vars.SANITY_DATASET || 'production' }}
+      CONTACT_FROM_EMAIL: ${{ vars.CONTACT_FROM_EMAIL || 'slpdev.com <contact@slpdev.com>' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Type-check
+        run: npm run check
+
+      # Branch names like "feature/new-grid" become "feature-new-grid":
+      # preview names must be lowercase letters, numbers and dashes.
+      - name: Preview name
+        id: name
+        run: echo "value=$(echo '${{ github.ref_name }}' | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40)" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy preview
+        run: |
+          npx cf previews deploy --preview-name "${{ steps.name.outputs.value }}" | tee preview-output.txt
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' preview-output.txt | head -1)
+          if [ -n "$url" ]; then
+            echo "### Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No preview URL returned. Preview URLs may be turned off for this Worker." >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -1,4 +1,5 @@
-# Builds the site and deploys it to Cloudflare Workers.
+# Builds the site and deploys it to slpdev.com (production).
+# Other branches get preview URLs instead: see preview.yml.
 #
 # Runs when:
 #   - code under web/ is pushed to main,
