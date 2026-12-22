@@ -80,6 +80,33 @@ npm run dev
 
 Useful scripts in `web/`: `npm run check` (type-check), `npm run build`, `npm run preview` (runs the build on Cloudflare's runtime locally).
 
+## Making changes
+
+`main` is what's live on slpdev.com. All work happens on `develop` (or a branch made from it).
+
+| Branch | What a push does |
+| --- | --- |
+| `main` | Deploys to **slpdev.com** (`.github/workflows/deploy.yml`) |
+| `develop` and any other branch | Deploys a **preview** at its own URL (`.github/workflows/preview.yml`) |
+
+```sh
+git switch develop
+git pull                    # start from the latest
+# …edit, check with `npm run dev` in web/…
+git add -A
+git commit -m "Describe the change"
+git push                    # → preview URL in the Actions run, under "Deploy preview"
+```
+
+When the preview looks right, open a pull request from `develop` into `main` on GitHub and merge it.
+The merge deploys to slpdev.com.
+
+For something bigger, branch off `develop` (`git switch -c feature/new-grid`); it gets its own preview too.
+Merge it into `develop`, then `develop` into `main`.
+
+Content is not branched: previews and production read the same published Sanity content.
+Publishing in the Studio always updates slpdev.com directly.
+
 ## Going live
 
 Step-by-step setup of Sanity, GitHub, Cloudflare, the contact form and the domain: [docs/LAUNCH.md](docs/LAUNCH.md).
