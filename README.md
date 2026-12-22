@@ -1,6 +1,5 @@
 # slpdev.com
 
-Portfolio of Gabriel Puppi — iOS engineer and UX/UI designer.
 
 | Part | Tech | Where it runs |
 | --- | --- | --- |
