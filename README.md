@@ -87,7 +87,8 @@ Useful scripts in `web/`: `npm run check` (type-check), `npm run build`, `npm ru
 | Branch | What a push does |
 | --- | --- |
 | `main` | Deploys to **slpdev.com** (`.github/workflows/deploy.yml`) |
-| `develop` and any other branch | Deploys a **preview** at its own URL (`.github/workflows/preview.yml`) |
+| `develop` | Deploys a **preview** at `develop-slpdev.<subdomain>.workers.dev` (`.github/workflows/preview.yml`) |
+| any other branch | Nothing: check it locally with `npm run dev` |
 
 ```sh
 git switch develop
@@ -101,8 +102,9 @@ git push                    # → preview URL in the Actions run, under "Deploy 
 When the preview looks right, open a pull request from `develop` into `main` on GitHub and merge it.
 The merge deploys to slpdev.com.
 
-For something bigger, branch off `develop` (`git switch -c feature/new-grid`); it gets its own preview too.
-Merge it into `develop`, then `develop` into `main`.
+For something bigger, branch off `develop` (`git switch -c feature/new-grid`) and check it locally.
+Merge it into `develop` to get a preview, then `develop` into `main` to go live.
+After each merge into `main`, run `git pull origin main` on `develop` to keep them in step.
 
 Content is not branched: previews and production read the same published Sanity content.
 Publishing in the Studio always updates slpdev.com directly.

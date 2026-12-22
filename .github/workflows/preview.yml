@@ -1,5 +1,6 @@
-# Deploys every branch except main to its own Cloudflare preview URL,
+# Deploys the develop branch to its Cloudflare preview URL,
 # so changes can be checked online before they reach slpdev.com.
+# Feature branches are checked locally (npm run dev) and get no preview.
 #
 # Production deploys are in deploy.yml (main only).
 # Uses the same secrets and variables as deploy.yml.
@@ -8,13 +9,13 @@ name: Preview
 
 on:
   push:
-    branches-ignore: [main]
+    branches: [develop]
     paths: ["web/**", ".github/workflows/**"]
   workflow_dispatch:
 
-# A newer push to the same branch replaces a preview still being built.
+# A newer push replaces a preview still being built.
 concurrency:
-  group: preview-${{ github.ref_name }}
+  group: preview
   cancel-in-progress: true
 
 jobs:
@@ -45,15 +46,9 @@ jobs:
       - name: Type-check
         run: npm run check
 
-      # Branch names like "feature/new-grid" become "feature-new-grid":
-      # preview names must be lowercase letters, numbers and dashes.
-      - name: Preview name
-        id: name
-        run: echo "value=$(echo '${{ github.ref_name }}' | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40)" >> "$GITHUB_OUTPUT"
-
       - name: Deploy preview
         run: |
-          npx cf previews deploy --preview-name "${{ steps.name.outputs.value }}" | tee preview-output.txt
+          npx cf previews deploy --preview-name develop | tee preview-output.txt
           url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' preview-output.txt | head -1)
           if [ -n "$url" ]; then
             echo "### Preview: $url" >> "$GITHUB_STEP_SUMMARY"
