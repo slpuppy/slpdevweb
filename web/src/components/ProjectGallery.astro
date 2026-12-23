@@ -41,18 +41,16 @@ const sizes = layout === "phones" ? "(max-width: 40rem) 50vw, 300px" : "(max-wid
     gap: var(--space-5);
   }
 
-  /* Equal columns of portrait screenshots on matching tiles. */
+  /*
+   * All portrait screenshots in one row, sharing the width equally,
+   * whatever their number (4 images → 4 columns, 6 → 6). Close together,
+   * because many App Store screenshot sets continue from one image to the next.
+   */
   .phones {
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  }
-
-  .phones .item {
-    background: var(--color-surface);
-    border-radius: var(--radius-tile);
-    padding: var(--space-6) var(--space-5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: start;
   }
 
   .phones img,
@@ -74,13 +72,16 @@ const sizes = layout === "phones" ? "(max-width: 40rem) 50vw, 300px" : "(max-wid
   }
 
   @media (max-width: 40rem) {
+    /* Phones: the row scrolls sideways instead of shrinking the screenshots. */
     .phones {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-4);
+      grid-auto-columns: 45%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
     }
 
     .phones .item {
-      padding: var(--space-4);
+      scroll-snap-align: start;
     }
   }
 </style>

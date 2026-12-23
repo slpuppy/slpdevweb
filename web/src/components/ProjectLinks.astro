@@ -1,0 +1,67 @@
+---
+import type { Link } from "@/lib/content";
+
+interface Props {
+  links: Link[];
+}
+
+const { links } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <ul class="links" aria-label="Project links">
+      {links.map((link) => (
+        <li>
+          <a href={link.url} target="_blank" rel="noopener noreferrer">
+            <span>{link.label}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  /* Same columns as the gallery above, so the boxes line up with the screenshots. */
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-5);
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 3rem;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    font-size: var(--text-sm);
+    transition: border-color var(--duration-fast) ease;
+  }
+
+  a:hover,
+  a:focus-visible {
+    border-color: var(--color-text);
+  }
+
+  .arrow {
+    display: inline-block;
+    transition: transform 350ms var(--ease-out);
+  }
+
+  a:hover .arrow,
+  a:focus-visible .arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 40rem) {
+    .links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+</style>

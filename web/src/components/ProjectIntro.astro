@@ -14,26 +14,8 @@ const [lead, ...rest] = project.description;
     <h1>{project.title}</h1>
     {lead && <p class="lead">{lead}</p>}
     {rest.map((paragraph) => <p class="more">{paragraph}</p>)}
+    {project.tags.length > 0 && <p class="tags">{project.tags.map((tag) => `#${tag}`).join(" ")}</p>}
   </div>
-
-  {
-    (project.links.length > 0 || project.tags.length > 0) && (
-      <div class="meta">
-        {project.links.length > 0 && (
-          <ul class="links">
-            {project.links.map((link) => (
-              <li>
-                <a href={link.url} target="_blank" rel="noopener noreferrer">
-                  {link.label} <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-        {project.tags.length > 0 && <p class="tags">{project.tags.map((tag) => `#${tag}`).join(" ")}</p>}
-      </div>
-    )
-  }
 </section>
 
 <style>
@@ -67,33 +49,6 @@ const [lead, ...rest] = project.description;
     color: var(--color-muted);
   }
 
-  .meta {
-    grid-column: 9 / span 4;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-  }
-
-  .links {
-    font-size: var(--text-sm);
-    border-top: 1px solid var(--color-line);
-  }
-
-  .links li {
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .links a {
-    display: flex;
-    justify-content: space-between;
-    padding: var(--space-4) 0;
-    transition: opacity var(--duration-fast) ease;
-  }
-
-  .links a:hover {
-    opacity: 0.6;
-  }
-
   .tags {
     font-size: var(--text-xs);
     line-height: 1.9;
@@ -101,8 +56,7 @@ const [lead, ...rest] = project.description;
   }
 
   @media (max-width: 60rem) {
-    .text,
-    .meta {
+    .text {
       grid-column: 1 / -1;
     }
   }

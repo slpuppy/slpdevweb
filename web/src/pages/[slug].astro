@@ -4,33 +4,41 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import ProjectIntro from "@/components/ProjectIntro.astro";
 import ProjectGallery from "@/components/ProjectGallery.astro";
-import NextProject from "@/components/NextProject.astro";
-import { content, nextProject, type Project } from "@/lib/content";
+import ProjectLinks from "@/components/ProjectLinks.astro";
+import MoreProjects from "@/components/MoreProjects.astro";
+import { content, otherProjects, type Project, type ProjectSummary } from "@/lib/content";
 
 // One page per project, at the root (/antigram, /rotatoys …) like the old site.
 export const getStaticPaths = (async () => {
   const projects = await content.getAllProjects();
   return projects.map((project) => ({
     params: { slug: project.slug },
-    props: { project, next: nextProject(projects, project) },
+    props: { project, others: otherProjects(projects, project) },
   }));
 }) satisfies GetStaticPaths;
 
 interface Props {
   project: Project;
-  next: ReturnType<typeof nextProject>;
+  others: ProjectSummary[];
 }
 
-const { project, next } = Astro.props;
+const { project, others } = Astro.props;
 const section = project.kind === "app" ? "apps" : "design";
 const back = project.kind === "app" ? { href: "/", label: "code/apps" } : { href: "/design", label: "design/visuals" };
 ---
 
 <BaseLayout title={project.title} description={project.description[0]} section={section} image={project.cover?.src}>
-  <PageHeader title={back.label} as="p">
-    <a href={back.href}>← back</a>
+  <PageHeader title={back.label} as="p" reversed>
+    <a class="back" href={back.href}>← back</a>
   </PageHeader>
   <ProjectIntro project={project} />
   <ProjectGallery media={project.media} layout={project.galleryLayout} />
-  {next && <NextProject project={next} />}
+  <ProjectLinks links={project.links} />
+  <MoreProjects projects={others} />
 </BaseLayout>
+
+<style>
+  .back {
+    font-size: var(--text-sm);
+  }
+</style>
