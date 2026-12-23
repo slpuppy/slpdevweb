@@ -55,9 +55,9 @@
 
 /* Dark theme: chosen explicitly, or by the system when nothing was chosen. */
 :root[data-theme="dark"] {
-  --color-bg: #141414;
-  --color-surface: #1e1e1e;
-  --color-line: #2c2c2c;
+  --color-bg: #101010;
+  --color-surface: #1a1a1a;
+  --color-line: #282828;
   --color-text: #ededed;
   --color-muted: #8c8c8c;
   --logo-filter: invert(1);
@@ -65,9 +65,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --color-bg: #141414;
-    --color-surface: #1e1e1e;
-    --color-line: #2c2c2c;
+    --color-bg: #101010;
+    --color-surface: #1a1a1a;
+    --color-line: #282828;
     --color-text: #ededed;
     --color-muted: #8c8c8c;
     --logo-filter: invert(1);
