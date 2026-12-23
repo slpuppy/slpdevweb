@@ -8,6 +8,6 @@ const designs = await content.getProjects("design");
 ---
 
 <BaseLayout title="design/visuals" section="design">
-  <PageHeader title="design/visuals">{String(designs.length).padStart(2, "0")}</PageHeader>
+  <PageHeader title="design/visuals" />
   <ProjectGrid projects={designs} label="Design work" />
 </BaseLayout>

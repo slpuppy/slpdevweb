@@ -55,15 +55,12 @@ const { cover } = project;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--duration-base) var(--ease-out);
   }
 
+  /* The whole tile lifts and grows, so nothing inside it is clipped:
+     design covers and app icons both keep their own corner shapes. */
   .card:hover .tile {
-    transform: translateY(-4px);
-  }
-
-  .card:hover .tile img {
-    transform: scale(1.03);
+    transform: translateY(-4px) scale(1.03);
   }
 
   .name {
