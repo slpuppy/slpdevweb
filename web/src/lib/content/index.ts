@@ -12,10 +12,13 @@ if (!isSanityConfigured) {
   console.warn("[content] SANITY_PROJECT_ID is not set — using local fixtures.");
 }
 
-/** The next project of the same kind, wrapping around to the first. */
-export function nextProject(projects: Project[], current: Project): ProjectSummary | undefined {
+/**
+ * Other projects of the same kind, starting right after the current one
+ * and wrapping around, so every page suggests a different set.
+ */
+export function otherProjects(projects: Project[], current: Project, count = 4): ProjectSummary[] {
   const siblings = projects.filter((p) => p.kind === current.kind);
-  if (siblings.length < 2) return undefined;
   const index = siblings.findIndex((p) => p.slug === current.slug);
-  return siblings[(index + 1) % siblings.length];
+  const after = [...siblings.slice(index + 1), ...siblings.slice(0, index)];
+  return after.slice(0, count);
 }
